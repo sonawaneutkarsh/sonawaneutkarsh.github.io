@@ -151,7 +151,7 @@
             >.
           </p>
           <p class="availability">
-            Looking for Summer 2027 software engineering and AI/ML internships.
+            Looking for Summer 2027 applied AI and software engineering internships.
           </p>
           <p class="metadata">Computer science · Penn State · Class of 2028</p>
           <nav aria-label="Get in touch" class="contact-row">
@@ -172,6 +172,17 @@
       <section id="updates">
         <h2>Updates</h2>
         <ul class="updates-list">
+          <li>
+            <time datetime="2026-12">December 2026</time>
+            <p>
+              Published
+              <a href="https://github.com/sonawaneutkarsh/scoutrag">ScoutRAG</a>
+              and
+              <a href="https://github.com/sonawaneutkarsh/agendo">Agendo</a>
+              on PyPI: grounded RAG with citation validation, and
+              transactional rollback for AI agent database writes.
+            </p>
+          </li>
           <li>
             <time datetime="2026-11">November 2026</time>
             <p>
@@ -207,6 +218,97 @@
           Things I’ve built, and what I learned from them.
           <a class="explore-link" href="/explore/">Explore my work <span aria-hidden="true">↗</span></a>
         </p>
+        <article class="project-row">
+          <div class="project-media" data-name="ScoutRAG">
+            <img
+              alt=""
+              class="illustration"
+              height="1280"
+              loading="lazy"
+              src="/images/projects/scoutrag.png"
+              width="1920">
+          </div>
+          <div>
+            <h3><a href="https://github.com/sonawaneutkarsh/scoutrag">ScoutRAG</a></h3>
+            <p>
+              An agentic RAG system that checks whether its index actually
+              covers a question, fetches and indexes live sources when it
+              does not, and abstains when no valid citation is available.
+            </p>
+            <p class="project-tech">
+              Python, Ollama, FastAPI, sqlite-vec · sentence-transformer
+              embeddings · PyPI
+            </p>
+            <div class="project-links">
+              <a
+                class="pill-btn"
+                href="https://github.com/sonawaneutkarsh/scoutrag"
+                rel="noopener"
+                >Code</a
+              >
+              <a href="https://pypi.org/project/scoutrag/">PyPI</a>
+            </div>
+            <details>
+              <summary>Technical details</summary>
+              <p class="project-desc">
+                Coverage detection routes thin questions to dynamic web
+                search and indexing. Citations are validated against
+                retrieved documents; that checks citation references, not
+                whether every claim is semantically supported.
+              </p>
+              <p class="project-metric">
+                <strong>10/10 on a custom keyword-based documentation QA
+                benchmark</strong>
+                · Flask, Jinja, and Werkzeug · 6/6 live and 9/9 component
+                tests passing
+              </p>
+            </details>
+          </div>
+        </article>
+        <article class="project-row">
+          <div class="project-media" data-name="Agendo">
+            <img
+              alt=""
+              class="illustration"
+              height="1280"
+              loading="lazy"
+              src="/images/projects/agendo.png"
+              width="1920">
+          </div>
+          <div>
+            <h3><a href="https://github.com/sonawaneutkarsh/agendo">Agendo</a></h3>
+            <p>
+              An undo button for AI agents that write to Postgres.
+              Row-level snapshots make tracked writes reversible, with
+              conflict detection instead of silent overwrites.
+            </p>
+            <p class="project-tech">
+              Python, PostgreSQL, FastAPI · JSONB snapshots · PyPI
+            </p>
+            <div class="project-links">
+              <a
+                class="pill-btn"
+                href="https://github.com/sonawaneutkarsh/agendo"
+                rel="noopener"
+                >Code</a
+              >
+              <a href="https://pypi.org/project/agendo/">PyPI</a>
+            </div>
+            <details>
+              <summary>Technical details</summary>
+              <p class="project-desc">
+                PostgreSQL triggers capture before/after snapshots of
+                affected rows. Rollback is foreign-key-aware and idempotent,
+                and concurrent-write conflicts return a three-way diff.
+                It reverses tracked database writes, not external side
+                effects.
+              </p>
+              <p class="project-metric">
+                <strong>16/16 tests passing</strong> · Python SDK and FastAPI
+              </p>
+            </details>
+          </div>
+        </article>
         <article class="project-row">
           <div class="project-media" data-preview="diagram" data-diagram="nytr" data-name="Nytr">
             <img
