@@ -91,7 +91,7 @@ const suites = {
     const facts = await page.eval(() => {
       const text = document.body.innerText;
       return {
-        availability: text.includes("Looking for Summer 2027 software engineering and AI/ML internships."),
+        availability: text.includes("Looking for Summer 2027 applied AI and software engineering internships."),
         pennState: text.includes("Computer science · Penn State · Class of 2028"),
         noPausedLabel: !/Development paused/.test(document.querySelector("#projects").innerText),
         nytrLessons: Boolean(document.querySelector('#projects a[href="/blog/why-i-stopped-working-on-nytr-problems-and-lessons/"]')),
