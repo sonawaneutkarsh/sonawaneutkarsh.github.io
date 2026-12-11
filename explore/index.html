@@ -95,8 +95,8 @@
             <div aria-hidden="true" class="bench-zones">
               <div class="bench-zone" data-zone="ai" data-box="40 40 520 400"><span>AI &amp; machine learning</span></div>
               <div class="bench-zone" data-zone="apps" data-box="600 40 560 400"><span>Applications</span></div>
-              <div class="bench-zone" data-zone="systems" data-box="40 480 360 300"><span>Systems &amp; developer tools</span></div>
-              <div class="bench-zone" data-zone="research" data-box="440 480 360 300"><span>Research</span></div>
+              <div class="bench-zone" data-zone="systems" data-box="40 480 440 300"><span>Systems &amp; developer tools</span></div>
+              <div class="bench-zone" data-zone="research" data-box="500 480 320 300"><span>Research</span></div>
               <div class="bench-zone" data-zone="other" data-box="840 480 320 300"><span>Other experiments</span></div>
             </div>
             <svg aria-hidden="true" class="bench-links" focusable="false" viewBox="0 0 1200 820"></svg>
@@ -167,6 +167,42 @@
                   </p>
                   <div class="project-links">
                     <a class="pill-btn" href="https://github.com/sonawaneutkarsh/pyopt-slm-exp" rel="noopener">Code</a>
+                  </div>
+                </div>
+              </li>
+
+              <li class="bench-item" data-categories="ai systems" data-links="medclarity:citation checks" data-pos="70 260" id="scoutrag">
+                <button aria-controls="bench-panel" aria-expanded="false" class="bench-object" type="button">
+                  <span class="bench-sketch"
+                    ><img alt="" height="560" loading="lazy" src="/images/illustrations/scoutrag.webp" width="720"></span>
+                  <span class="bench-label">ScoutRAG</span>
+                  <span class="bench-note">checks its index first</span>
+                </button>
+                <div class="bench-detail">
+                  <p class="bench-tags">AI &amp; machine learning · Systems &amp; developer tools</p>
+                  <h2 class="bench-title"><a href="/projects/scoutrag/">ScoutRAG</a></h2>
+                  <p>
+                    An agentic RAG system that checks whether its index actually
+                    covers a question, fetches and indexes live sources when it
+                    does not, and abstains when no valid citation is available.
+                  </p>
+                  <p class="project-tech">
+                    Python, Ollama, FastAPI, sqlite-vec · sentence-transformer
+                    embeddings · PyPI
+                  </p>
+                  <p class="bench-evidence">
+                    10/10 on a custom keyword-based documentation QA benchmark
+                    (Flask, Jinja, Werkzeug) · 6/6 live and 9/9 component tests
+                    passing
+                  </p>
+                  <p class="bench-caveat">
+                    Citation checks verify that references point at fetched
+                    sources, not that every claim is semantically supported.
+                  </p>
+                  <div class="project-links">
+                    <a class="pill-btn" href="/projects/scoutrag/">Case study</a>
+                    <a class="pill-btn" href="https://github.com/sonawaneutkarsh/scoutrag" rel="noopener">Code</a>
+                    <a href="https://pypi.org/project/scoutrag/">PyPI</a>
                   </div>
                 </div>
               </li>
@@ -275,7 +311,7 @@
                 </div>
               </li>
 
-              <li class="bench-item" data-categories="systems" data-pos="125 550" id="devvy">
+              <li class="bench-item" data-categories="systems" data-pos="60 550" id="devvy">
                 <button aria-controls="bench-panel" aria-expanded="false" class="bench-object" type="button">
                   <span class="bench-sketch"
                     ><img alt="" height="357" loading="lazy" src="/images/illustrations/devvy.webp" width="464"></span>
@@ -304,6 +340,39 @@
                   <div class="project-links">
                     <a class="pill-btn" href="/projects/devvy/">Case study</a>
                     <a class="pill-btn" href="https://github.com/sonawaneutkarsh/devvy" rel="noopener">Code</a>
+                  </div>
+                </div>
+              </li>
+
+              <li class="bench-item" data-categories="systems ai" data-pos="275 550" id="agendo">
+                <button aria-controls="bench-panel" aria-expanded="false" class="bench-object" type="button">
+                  <span class="bench-sketch"
+                    ><img alt="" height="534" loading="lazy" src="/images/illustrations/agendo.webp" width="720"></span>
+                  <span class="bench-label">Agendo</span>
+                  <span class="bench-note">undo for agent writes</span>
+                </button>
+                <div class="bench-detail">
+                  <p class="bench-tags">Systems &amp; developer tools · AI &amp; machine learning</p>
+                  <h2 class="bench-title"><a href="/projects/agendo/">Agendo</a></h2>
+                  <p>
+                    An undo button for AI agents that write to Postgres.
+                    Row-level snapshots make tracked writes reversible, with
+                    conflict detection instead of silent overwrites.
+                  </p>
+                  <p class="project-tech">
+                    Python, PostgreSQL, FastAPI · JSONB snapshots · PyPI
+                  </p>
+                  <p class="bench-evidence">
+                    16/16 tests passing · Python SDK and FastAPI
+                  </p>
+                  <p class="bench-caveat">
+                    It reverses tracked database writes, not external side
+                    effects.
+                  </p>
+                  <div class="project-links">
+                    <a class="pill-btn" href="/projects/agendo/">Case study</a>
+                    <a class="pill-btn" href="https://github.com/sonawaneutkarsh/agendo" rel="noopener">Code</a>
+                    <a href="https://pypi.org/project/agendo/">PyPI</a>
                   </div>
                 </div>
               </li>

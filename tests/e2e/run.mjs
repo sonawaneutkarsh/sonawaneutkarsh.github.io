@@ -239,7 +239,7 @@ const suites = {
       links: document.querySelectorAll(".bench-link").length,
       panelHidden: document.getElementById("bench-panel").hidden,
     }));
-    check("explore: workbench enhances with all 8 entries and connections", state.ready && state.items === 8 && state.links >= 4, JSON.stringify(state));
+    check("explore: workbench enhances with all 10 entries and connections", state.ready && state.items === 10 && state.links >= 4, JSON.stringify(state));
     check("explore: all project objects are inside the initial view", await page.eval(() => {
       const frame = document.querySelector(".bench-viewport").getBoundingClientRect();
       return Array.from(document.querySelectorAll(".bench-object")).every((b) => {
@@ -276,7 +276,7 @@ const suites = {
       inert: Array.from(document.querySelectorAll(".bench-item.is-muted")).every((i) => i.inert),
       query: location.search,
     }));
-    check("explore: AI filter shows Clage, MedClarity and PyOpt", JSON.stringify(filtered.shown) === JSON.stringify(["clage", "medclarity", "pyopt"]), JSON.stringify(filtered));
+    check("explore: AI filter shows Agendo, Clage, MedClarity, PyOpt and ScoutRAG", JSON.stringify(filtered.shown) === JSON.stringify(["agendo", "clage", "medclarity", "pyopt", "scoutrag"]), JSON.stringify(filtered));
     check("explore: filtered-out entries leave the tab order", filtered.inert);
     check("explore: filter is reflected in the URL", filtered.query === "?filter=ai");
     await page.wait(600);
@@ -324,7 +324,7 @@ const suites = {
     check("explore: deep link opens the filtered project", await until(() => !document.getElementById("bench-panel").hidden && document.querySelector("#bench-panel .bench-title").textContent.trim() === "PyOpt"));
 
     await page.click('[data-mode="list"]');
-    check("explore: list view shows every detail inline", await until(() => document.querySelectorAll(".bench-item > .bench-detail").length === 8 && document.getElementById("bench").classList.contains("is-list")));
+    check("explore: list view shows every detail inline", await until(() => document.querySelectorAll(".bench-item > .bench-detail").length === 10 && document.getElementById("bench").classList.contains("is-list")));
 
     for (const width of [1024, 900, 768]) {
       await open("/explore/", { width });
