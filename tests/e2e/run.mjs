@@ -161,6 +161,15 @@ const suites = {
     await page.eval(() => document.activeElement.blur());
 
     // Project previews.
+    for (const [n, name] of [[1, "ScoutRAG"], [2, "Agendo"]]) {
+      await page.hover(`.project-row:nth-of-type(${n}) h3 a`);
+      check(`${name} hover animates its drawing (no video)`, await until((nm) => {
+        const m = document.querySelector(`[data-name="${nm}"]`);
+        return m.classList.contains("is-active") && m.querySelector(".preview-diagram") && !m.querySelector("video");
+      }, 2000, name));
+      await page.wait(1200);
+      await shot(`home-preview-${name.toLowerCase()}`);
+    }
     await page.hover(".project-row:nth-of-type(5) h3 a");
     check("Talks preview activates on row hover", await until(() => document.querySelector('[data-name="Talks"]').classList.contains("is-active")));
     check("Talks diagram is drawn", await page.eval(() => Boolean(document.querySelector('[data-name="Talks"] .preview-diagram'))));
@@ -713,7 +722,7 @@ const suites = {
           await page.wait(500);
         }
       }
-      for (const name of ["Nytr", "Clage", "Talks", "Devvy"]) {
+      for (const name of ["ScoutRAG", "Agendo", "Nytr", "Clage", "Talks", "Devvy"]) {
         await page.eval((n) => document.querySelector(`[data-name="${n}"] .preview-toggle`).click(), name);
         await page.wait(1600);
         const fit = await page.eval((n) => {

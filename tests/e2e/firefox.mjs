@@ -137,7 +137,7 @@ try {
   }
 
   await open("/");
-  check("home: ES modules ran (preview frames enhanced)", await evaluate("document.querySelectorAll('.project-media.is-enhanced').length === 4"));
+  check("home: ES modules ran (preview frames enhanced)", await evaluate("document.querySelectorAll('.project-media.is-enhanced').length === 6"));
   await evaluate("(document.querySelector('[data-hero-icon=\"ai\"]').focus(), true)");
   // Headless Firefox never gives the document focus, so focus events do not
   // fire there; keyboard focus is covered by the Chrome suite. Use a mouse

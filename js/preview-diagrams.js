@@ -428,4 +428,158 @@ export function nytrDiagram() {
   return { svg: holder, render, cycle: 6200, still: 0.86 };
 }
 
-export const diagrams = { talks: talksDiagram, devvy: devvyDiagram, clage: clageNetwork, nytr: nytrDiagram };
+
+/* ----------------------------------------------------------------------- */
+/* ScoutRAG: question -> coverage check -> fetch -> cited answer             */
+/* ----------------------------------------------------------------------- */
+export function scoutragDiagram() {
+  const { holder, $, $$ } = build(
+    `
+    <g transform="translate(10 34)">
+      <rect width="72" height="52" rx="6" fill="${PAPER}" stroke="${INK}" stroke-width="1.5"/>
+      <text x="36" y="24" text-anchor="middle" font-size="15" fill="${SAGE}" ${FONT}>?</text>
+      <rect x="14" y="34" width="44" height="3" rx="1.5" fill="${LINE}"/>
+      <rect x="20" y="41" width="32" height="3" rx="1.5" fill="${RULE}"/>
+    </g>
+    <text x="46" y="104" text-anchor="middle" font-size="9.5" fill="${MUTED}" ${FONT}>question</text>
+
+    <path id="s-a" d="M82 60 C 94 60, 96 52, 106 52" fill="none" stroke="${RULE}" stroke-width="1.25" stroke-dasharray="3 4"/>
+    <g transform="translate(106 28)">
+      <rect width="62" height="48" rx="6" fill="${WASH}" stroke="${SAGE}" stroke-width="1.5"/>
+      <text x="31" y="17" text-anchor="middle" font-size="8.5" fill="${INK}" ${FONT}>index</text>
+      <rect x="10" y="25" width="42" height="4" rx="2" fill="${RULE}"/>
+      <rect class="s-cover" x="10" y="25" width="0" height="4" rx="2" fill="${SAGE}"/>
+      <text class="s-thin" x="31" y="42" text-anchor="middle" font-size="8" fill="${SAGE}" ${FONT} opacity="0">too thin</text>
+    </g>
+    <text x="137" y="94" text-anchor="middle" font-size="9.5" fill="${MUTED}" ${FONT}>coverage</text>
+
+    <path id="s-fetch" d="M137 76 C 137 104, 112 112, 88 118" fill="none" stroke="${RULE}" stroke-width="1.25" stroke-dasharray="3 4"/>
+    <g class="s-web" transform="translate(34 116)" opacity="0">
+      <rect width="54" height="36" rx="5" fill="${PAPER}" stroke="${INK}" stroke-width="1.5"/>
+      <path d="M0 10 H54" stroke="${RULE}"/>
+      <circle cx="8" cy="5" r="1.8" fill="${LINE}"/><circle cx="15" cy="5" r="1.8" fill="${RULE}"/>
+      <rect x="8" y="17" width="38" height="3" rx="1.5" fill="${LINE}"/>
+      <rect x="8" y="24" width="28" height="3" rx="1.5" fill="${RULE}"/>
+    </g>
+    <text class="s-web-label" x="61" y="168" text-anchor="middle" font-size="9.5" fill="${MUTED}" ${FONT} opacity="0">live source</text>
+
+    <path id="s-b" d="M168 52 C 180 52, 182 60, 194 60" fill="none" stroke="${RULE}" stroke-width="1.25" stroke-dasharray="3 4"/>
+    <g transform="translate(194 30)">
+      <rect width="76" height="72" rx="6" fill="${PAPER}" stroke="${INK}" stroke-width="1.5"/>
+      <g class="s-lines" fill="${LINE}">
+        <rect x="10" y="14" width="48" height="3" rx="1.5"/>
+        <rect x="10" y="24" width="54" height="3" rx="1.5"/>
+        <rect x="10" y="34" width="40" height="3" rx="1.5"/>
+      </g>
+      <g class="s-cites" opacity="0">
+        <circle cx="62" cy="15" r="6" fill="${SAGE}"/>
+        <text x="62" y="18" text-anchor="middle" font-size="7" fill="${PAPER}" ${FONT}>1</text>
+        <circle cx="62" cy="35" r="6" fill="${SAGE}"/>
+        <text x="62" y="38" text-anchor="middle" font-size="7" fill="${PAPER}" ${FONT}>2</text>
+      </g>
+      <path class="s-check" d="M28 56 l7 7 l14 -15" fill="none" stroke="${SAGE}" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
+    </g>
+    <text x="232" y="120" text-anchor="middle" font-size="9.5" fill="${MUTED}" ${FONT}>cited answer</text>
+
+    <rect class="s-packet" x="-6" y="-4" width="12" height="8" rx="2" fill="${SAGE}" opacity="0"/>
+    `,
+    "ScoutRAG flow",
+  );
+  const packet = $(".s-packet");
+  const paths = [$("#s-a"), $("#s-fetch"), $("#s-b")];
+  function render(t) {
+    const cover = 0.25 + 0.75 * ease(phase(t, 0.52, 0.68));
+    $(".s-cover").setAttribute("width", (42 * cover * phase(t, 0.08, 0.18)).toFixed(2));
+    show($(".s-thin"), phase(t, 0.2, 0.26) * (1 - phase(t, 0.5, 0.58)));
+    show($(".s-web"), phase(t, 0.34, 0.42));
+    show($(".s-web-label"), phase(t, 0.34, 0.42));
+    $$(".s-lines rect").forEach((line, i) => show(line, phase(t, 0.7 + i * 0.04, 0.76 + i * 0.04)));
+    show($(".s-cites"), phase(t, 0.82, 0.88));
+    show($(".s-check"), phase(t, 0.88, 0.94));
+    const legs = [[0.02, 0.14, 0], [0.28, 0.44, 1], [0.6, 0.72, 2]];
+    let moving = false;
+    for (const [a, b, i] of legs) {
+      const k = ease(phase(t, a, b));
+      if (k > 0 && k < 1) {
+        const pt = pointAt(paths[i], k);
+        packet.setAttribute("x", (pt.x - 6).toFixed(2));
+        packet.setAttribute("y", (pt.y - 4).toFixed(2));
+        moving = true;
+      }
+    }
+    show(packet, moving ? 1 : 0);
+  }
+  return { svg: holder, render, cycle: 6200, still: 0.95 };
+}
+
+/* ----------------------------------------------------------------------- */
+/* Agendo: agent write -> snapshot -> undo restores rows                     */
+/* ----------------------------------------------------------------------- */
+export function agendoDiagram() {
+  const rows = [0, 1, 2];
+  const { holder, $, $$ } = build(
+    `
+    <g transform="translate(10 42)">
+      <rect width="64" height="44" rx="7" fill="${WASH}" stroke="${SAGE}" stroke-width="1.5"/>
+      <text x="32" y="20" text-anchor="middle" font-size="9.5" fill="${INK}" ${FONT}>AI agent</text>
+      <text x="32" y="34" text-anchor="middle" font-size="8" fill="${MUTED}" ${FONT}>writes</text>
+    </g>
+    <text x="42" y="104" text-anchor="middle" font-size="9.5" fill="${MUTED}" ${FONT}>tracked</text>
+
+    <path id="a-a" d="M74 64 H104" fill="none" stroke="${RULE}" stroke-width="1.25" stroke-dasharray="3 4"/>
+    <g transform="translate(104 24)">
+      <ellipse cx="42" cy="12" rx="42" ry="12" fill="${PAPER}" stroke="${INK}" stroke-width="1.5"/>
+      <path d="M0 12 V78 C0 90, 84 90, 84 78 V12" fill="${PAPER}" stroke="${INK}" stroke-width="1.5"/>
+      <path d="M0 36 C0 48, 84 48, 84 36" fill="none" stroke="${RULE}"/>
+      <path d="M0 58 C0 70, 84 70, 84 58" fill="none" stroke="${RULE}"/>
+      ${rows.map((i) => `<g class="a-row" transform="translate(14 ${30 + i * 20})">
+        <rect width="56" height="9" rx="2" fill="${SOFT}"/>
+        <rect class="a-before" x="4" y="3" width="34" height="3" rx="1.5" fill="${LINE}"/>
+        <rect class="a-after" x="4" y="3" width="0" height="3" rx="1.5" fill="${SAGE}"/>
+      </g>`).join("")}
+    </g>
+    <text x="146" y="122" text-anchor="middle" font-size="9.5" fill="${MUTED}" ${FONT}>Postgres</text>
+
+    <g class="a-snap" transform="translate(202 30)" opacity="0">
+      <rect width="66" height="48" rx="6" fill="${PAPER}" stroke="${SAGE}" stroke-width="1.5"/>
+      <text x="33" y="18" text-anchor="middle" font-size="8.5" fill="${INK}" ${FONT}>snapshot</text>
+      <rect x="12" y="26" width="42" height="3" rx="1.5" fill="${LINE}"/>
+      <rect x="12" y="34" width="32" height="3" rx="1.5" fill="${RULE}"/>
+    </g>
+    <text class="a-snap-label" x="235" y="96" text-anchor="middle" font-size="9.5" fill="${MUTED}" ${FONT} opacity="0">before / after</text>
+
+    <path id="a-undo" d="M228 108 C 196 148, 108 150, 76 112" fill="none" stroke="${SAGE}" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round" opacity="0"/>
+    <path class="a-undo-head" d="M84 104 l-9 7 l11 3" fill="none" stroke="${SAGE}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
+    <text class="a-undo-label" x="152" y="166" text-anchor="middle" font-size="10" fill="${SAGE}" ${FONT} opacity="0">undo</text>
+    <path class="a-check" d="M132 132 l8 8 l16 -17" fill="none" stroke="${SAGE}" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
+
+    <rect class="a-packet" x="-6" y="-4" width="12" height="8" rx="2" fill="${SAGE}" opacity="0"/>
+    `,
+    "Agendo flow",
+  );
+  const packet = $(".a-packet");
+  function render(t) {
+    const write = ease(phase(t, 0.08, 0.22));
+    const undo = ease(phase(t, 0.62, 0.82));
+    const changed = write * (1 - undo);
+    $$(".a-after").forEach((bar, i) => {
+      bar.setAttribute("width", (44 * changed * (1 - i * 0.12)).toFixed(2));
+    });
+    show($(".a-snap"), phase(t, 0.28, 0.36));
+    show($(".a-snap-label"), phase(t, 0.28, 0.36));
+    show($("#a-undo"), phase(t, 0.56, 0.64));
+    show($(".a-undo-head"), phase(t, 0.76, 0.82));
+    show($(".a-undo-label"), phase(t, 0.56, 0.64) * (1 - phase(t, 0.9, 0.97)));
+    show($(".a-check"), phase(t, 0.84, 0.9));
+    const k = ease(phase(t, 0.02, 0.12));
+    show(packet, k > 0 && k < 1 ? 1 : 0);
+    if (k > 0 && k < 1) {
+      const pt = pointAt($("#a-a"), k);
+      packet.setAttribute("x", (pt.x - 6).toFixed(2));
+      packet.setAttribute("y", (pt.y - 4).toFixed(2));
+    }
+  }
+  return { svg: holder, render, cycle: 6200, still: 0.9 };
+}
+
+export const diagrams = { talks: talksDiagram, devvy: devvyDiagram, clage: clageNetwork, nytr: nytrDiagram, scoutrag: scoutragDiagram, agendo: agendoDiagram };
