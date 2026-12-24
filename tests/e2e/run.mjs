@@ -239,7 +239,7 @@ const suites = {
       links: document.querySelectorAll(".bench-link").length,
       panelHidden: document.getElementById("bench-panel").hidden,
     }));
-    check("explore: workbench enhances with all 10 entries and connections", state.ready && state.items === 10 && state.links >= 4, JSON.stringify(state));
+    check("explore: workbench enhances with all 10 entries and connections", state.ready && state.items === 10 && state.links === 5, JSON.stringify(state));
     check("explore: all project objects are inside the initial view", await page.eval(() => {
       const frame = document.querySelector(".bench-viewport").getBoundingClientRect();
       return Array.from(document.querySelectorAll(".bench-object")).every((b) => {
@@ -426,7 +426,7 @@ const suites = {
     check("history: switching to list view pushes an entry", listed.list && listed.url.includes("view=list"), JSON.stringify(listed));
     f = await back();
     check("history: Back returns to the workbench", !f.list && !f.url.includes("view="), JSON.stringify(f));
-    check("history: workbench redraws its connectors after list view", await page.eval(() => document.querySelectorAll(".bench-link").length === 4));
+    check("history: workbench redraws its connectors after list view", await page.eval(() => document.querySelectorAll(".bench-link").length === 5));
     f = await fwd();
     check("history: Forward returns to list view", f.list, JSON.stringify(f));
 

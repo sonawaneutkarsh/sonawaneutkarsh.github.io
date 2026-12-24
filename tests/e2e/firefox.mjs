@@ -163,7 +163,7 @@ try {
   check("home: Talks stopped when Nytr started (one at a time)", await evaluate("!document.querySelector('[data-name=\"Talks\"]').classList.contains('is-active')"));
 
   await open("/explore/");
-  check("explore: workbench enhanced with 4 connectors", await evaluate("document.body.classList.contains('bench-ready') && document.querySelectorAll('.bench-link').length === 4"));
+  check("explore: workbench enhanced with 5 connectors", await evaluate("document.body.classList.contains('bench-ready') && document.querySelectorAll('.bench-link').length === 5"));
   const lenStart = await evaluate("history.length");
   await evaluate("(document.querySelector('#scoutrag .bench-object').click(), true)");
   check("explore: clicking opens the panel and pushes one entry", await until("!document.getElementById('bench-panel').hidden && location.hash === '#scoutrag'") && (await evaluate("history.length")) === lenStart + 1);
