@@ -153,7 +153,7 @@
           <p class="availability">
             Looking for Summer 2027 applied AI and software engineering internships.
           </p>
-          <p class="metadata">Computer science · Penn State · Class of 2028</p>
+          <p class="metadata">Computer science · Penn State · Class of 2028 · GPA 3.60 · Dean’s List</p>
           <nav aria-label="Get in touch" class="contact-row">
             <a href="mailto:utkarshsonawane@psu.edu">Email</a
             ><a href="https://github.com/sonawaneutkarsh">GitHub</a
@@ -219,99 +219,6 @@
           <a class="explore-link" href="/explore/">Explore my work <span aria-hidden="true">↗</span></a>
         </p>
         <article class="project-row">
-          <div class="project-media" data-preview="diagram" data-diagram="scoutrag" data-name="ScoutRAG">
-            <img
-              alt=""
-              class="illustration"
-              height="560"
-              loading="lazy"
-              src="/images/illustrations/scoutrag.webp"
-              width="720">
-          </div>
-          <div>
-            <h3><a href="/projects/scoutrag/">ScoutRAG</a></h3>
-            <p>
-              An agentic RAG system that checks whether its index actually
-              covers a question, fetches and indexes live sources when it
-              does not, and abstains when no valid citation is available.
-            </p>
-            <p class="project-tech">
-              Python, Ollama, FastAPI, sqlite-vec · sentence-transformer
-              embeddings · PyPI
-            </p>
-            <div class="project-links">
-              <a class="pill-btn" href="/projects/scoutrag/">Case study</a>
-              <a
-                class="pill-btn"
-                href="https://github.com/sonawaneutkarsh/scoutrag"
-                rel="noopener"
-                >Code</a
-              >
-              <a href="https://pypi.org/project/scoutrag/">PyPI</a>
-            </div>
-            <details>
-              <summary>Technical details</summary>
-              <p class="project-desc">
-                Coverage detection routes thin questions to dynamic web
-                search and indexing. Citations are validated against
-                retrieved documents; that checks citation references, not
-                whether every claim is semantically supported.
-              </p>
-              <p class="project-metric">
-                <strong>10/10 on a custom keyword-based documentation QA
-                benchmark</strong>
-                · Flask, Jinja, and Werkzeug · 6/6 live and 9/9 component
-                tests passing
-              </p>
-            </details>
-          </div>
-        </article>
-        <article class="project-row">
-          <div class="project-media" data-preview="diagram" data-diagram="agendo" data-name="Agendo">
-            <img
-              alt=""
-              class="illustration"
-              height="534"
-              loading="lazy"
-              src="/images/illustrations/agendo.webp"
-              width="720">
-          </div>
-          <div>
-            <h3><a href="/projects/agendo/">Agendo</a></h3>
-            <p>
-              An undo button for AI agents that write to Postgres.
-              Row-level snapshots make tracked writes reversible, with
-              conflict detection instead of silent overwrites.
-            </p>
-            <p class="project-tech">
-              Python, PostgreSQL, FastAPI · JSONB snapshots · PyPI
-            </p>
-            <div class="project-links">
-              <a class="pill-btn" href="/projects/agendo/">Case study</a>
-              <a
-                class="pill-btn"
-                href="https://github.com/sonawaneutkarsh/agendo"
-                rel="noopener"
-                >Code</a
-              >
-              <a href="https://pypi.org/project/agendo/">PyPI</a>
-            </div>
-            <details>
-              <summary>Technical details</summary>
-              <p class="project-desc">
-                PostgreSQL triggers capture before/after snapshots of
-                affected rows. Rollback is foreign-key-aware and idempotent,
-                and concurrent-write conflicts return a three-way diff.
-                It reverses tracked database writes, not external side
-                effects.
-              </p>
-              <p class="project-metric">
-                <strong>16/16 tests passing</strong> · Python SDK and FastAPI
-              </p>
-            </details>
-          </div>
-        </article>
-        <article class="project-row">
           <div class="project-media" data-preview="diagram" data-diagram="nytr" data-name="Nytr">
             <img
               alt=""
@@ -367,6 +274,131 @@
             </details>
           </div>
         </article>
+        <article class="project-row">
+          <div class="project-media" data-preview="diagram" data-diagram="agendo" data-name="Agendo">
+            <img
+              alt=""
+              class="illustration"
+              height="534"
+              loading="lazy"
+              src="/images/illustrations/agendo.webp"
+              width="720">
+          </div>
+          <div>
+            <h3><a href="/projects/agendo/">Agendo</a></h3>
+            <p>
+              An undo button for AI agents that write to Postgres.
+              Row-level snapshots make tracked writes reversible, with
+              conflict detection instead of silent overwrites.
+            </p>
+            <p class="project-tech">
+              Python, PostgreSQL, FastAPI · JSONB snapshots · PyPI
+            </p>
+            <div class="project-links">
+              <a class="pill-btn" href="/projects/agendo/">Case study</a>
+              <a
+                class="pill-btn"
+                href="https://github.com/sonawaneutkarsh/agendo"
+                rel="noopener"
+                >Code</a
+              >
+              <a href="https://pypi.org/project/agendo/">PyPI</a>
+            </div>
+            <details>
+              <summary>Technical details</summary>
+              <p class="project-desc">
+                PostgreSQL triggers capture before/after snapshots of
+                affected rows. Rollback is foreign-key-aware and idempotent,
+                and concurrent-write conflicts return a three-way diff.
+                It reverses tracked database writes, not external side
+                effects.
+              </p>
+              <p class="project-metric">
+                <strong>16/16 tests passing</strong> · Python SDK and FastAPI
+              </p>
+            </details>
+          </div>
+        </article>
+        <article class="project-row">
+          <div class="project-media" data-preview="diagram" data-diagram="scoutrag" data-name="ScoutRAG">
+            <img
+              alt=""
+              class="illustration"
+              height="560"
+              loading="lazy"
+              src="/images/illustrations/scoutrag.webp"
+              width="720">
+          </div>
+          <div>
+            <h3><a href="/projects/scoutrag/">ScoutRAG</a></h3>
+            <p>
+              An agentic RAG system that checks whether its index actually
+              covers a question, fetches and indexes live sources when it
+              does not, and abstains when no valid citation is available.
+            </p>
+            <p class="project-tech">
+              Python, Ollama, FastAPI, sqlite-vec · sentence-transformer
+              embeddings · PyPI
+            </p>
+            <div class="project-links">
+              <a class="pill-btn" href="/projects/scoutrag/">Case study</a>
+              <a
+                class="pill-btn"
+                href="https://github.com/sonawaneutkarsh/scoutrag"
+                rel="noopener"
+                >Code</a
+              >
+              <a href="https://pypi.org/project/scoutrag/">PyPI</a>
+            </div>
+            <details>
+              <summary>Technical details</summary>
+              <p class="project-desc">
+                Coverage detection routes thin questions to dynamic web
+                search and indexing. Citations are validated against
+                retrieved documents; that checks citation references, not
+                whether every claim is semantically supported.
+              </p>
+              <p class="project-metric">
+                <strong>10/10 on a custom keyword-based documentation QA
+                benchmark</strong>
+                · Flask, Jinja, and Werkzeug · 6/6 live and 9/9 component
+                tests passing
+              </p>
+            </details>
+          </div>
+        </article>
+        <ul class="compact-list">
+          <li class="compact-item">
+            <div class="compact-head">
+              <a
+                class="compact-title"
+                href="https://github.com/sonawaneutkarsh/pyopt-slm-exp"
+                rel="noopener"
+                >PyOpt</a
+              >
+              <span class="compact-meta"
+                >Sep 2026 · Qwen3-4B, LoRA, Unsloth</span
+              >
+            </div>
+            <p>
+              LoRA-tuned a 4B model to rewrite Python functions to run faster,
+              scored by running the code. Published v1.1 run: correct 40/40 →
+              40/40, faster 29/40 → 36/40, median speedup 3.57× → 5.65×;
+              out-of-distribution probe base 9/10, LoRA 8/10.
+              <strong>Caveat:</strong> 13 of the 40 test prompts leaked from
+              training, so this is not a clean held-out result. The split is
+              fixed in v1.2; the model is not retrained yet.
+            </p>
+            <div class="project-links">
+              <a
+                class="pill-btn"
+                href="https://github.com/sonawaneutkarsh/pyopt-slm-exp"
+                rel="noopener"
+                >Code</a
+              >
+            </div>
+          </li>
+        </ul>
         <article class="project-row">
           <div class="project-media" data-preview="diagram" data-diagram="clage" data-name="Clage">
             <img
@@ -542,36 +574,6 @@
             <div class="compact-head">
               <a
                 class="compact-title"
-                href="https://github.com/sonawaneutkarsh/pyopt-slm-exp"
-                rel="noopener"
-                >PyOpt</a
-              >
-              <span class="compact-meta"
-                >Sep 2026 · Qwen3-4B, LoRA, Unsloth</span
-              >
-            </div>
-            <p>
-              LoRA-tuned a 4B model to rewrite Python functions to run faster,
-              scored by running the code. Published v1.1 run: correct 40/40 →
-              40/40, faster 29/40 → 36/40, median speedup 3.57× → 5.65×;
-              out-of-distribution probe base 9/10, LoRA 8/10.
-              <strong>Caveat:</strong> 13 of the 40 test prompts leaked from
-              training, so this is not a clean held-out result. The split is
-              fixed in v1.2; the model is not retrained yet.
-            </p>
-            <div class="project-links">
-              <a
-                class="pill-btn"
-                href="https://github.com/sonawaneutkarsh/pyopt-slm-exp"
-                rel="noopener"
-                >Code</a
-              >
-            </div>
-          </li>
-          <li class="compact-item">
-            <div class="compact-head">
-              <a
-                class="compact-title"
                 href="https://github.com/sonawaneutkarsh/listcraft"
                 rel="noopener"
                 >ListCraft</a
@@ -654,6 +656,10 @@
               against human annotations.
             </p>
             <p>
+              My ADR pipeline processed 819,683 FAERS report versions and
+              retained 792,346 cases. We submitted an abstract to NCUR.
+            </p>
+            <p>
               Evaluation focuses on precision, recall, F1, and error analysis.
             </p>
             <p class="notebook-crosslink"><a href="/notebook/">Read the research notebook →</a></p>
@@ -690,8 +696,8 @@
               <div class="exp-date">Sept 2026 – Present</div>
             </div>
             <p class="exp-summary">
-              Elected in Sept 2026 after a year on the technical team (Sept 2025
-              – Sept 2026). Coordinate the branch's software, AI, and robotics
+              Elected in Sep 2026 after serving as Technical Team Member
+              (2025–26). Coordinate the branch's software, AI, and robotics
               workshops and projects; hosted hands-on workshops on Markdown and
               building with Google Gemini.
             </p>

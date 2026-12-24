@@ -102,71 +102,73 @@
             <svg aria-hidden="true" class="bench-links" focusable="false" viewBox="0 0 1200 820"></svg>
 
             <ul class="bench-items">
-              <li class="bench-item" data-categories="ai" data-links="pyopt:machine learning" data-pos="60 75" id="clage">
+              <li class="bench-item" data-categories="apps" data-links="talks:Swift · SwiftUI" data-pos="630 75" id="nytr">
                 <button aria-controls="bench-panel" aria-expanded="false" class="bench-object" type="button">
                   <span class="bench-sketch"
-                    ><img alt="" height="308" loading="lazy" src="/images/illustrations/clage.webp" width="386"></span>
-                  <span class="bench-label">Clage</span>
-                  <span class="bench-note">neuroevolution engine</span>
+                    ><img alt="" height="433" loading="lazy" src="/images/illustrations/nytr-v2.webp" width="645"></span>
+                  <span class="bench-label">Nytr</span>
+                  <span class="bench-note">nutrition &amp; training</span>
                 </button>
                 <div class="bench-detail">
-                  <p class="bench-tags">AI &amp; machine learning</p>
-                  <h2 class="bench-title"><a href="/projects/clage/">Clage</a></h2>
+                  <p class="bench-tags">Applications</p>
+                  <h2 class="bench-title"><a href="/projects/nytr/">Nytr</a></h2>
                   <p>
-                    A from-scratch neuroevolution engine and local browser
-                    workbench for inspecting agents, experiments, and
-                    deterministic replay.
+                    A nutrition and training app built around Penn State dining
+                    data. Deterministic recommendations, a Python backend, and a
+                    native iOS client.
+                  </p>
+                  <p class="project-status">
+                    <a href="/blog/why-i-stopped-working-on-nytr-problems-and-lessons/">lessons from building it</a>
                   </p>
                   <figure class="bench-figure">
-                    <img alt="Frame from the Clage Studio demo: the live ecosystem view and population chart" height="319" loading="lazy" src="/images/previews/clage-studio-demo-poster-640.webp" width="640">
-                    <figcaption>Poster frame from the Clage Studio demo video.</figcaption>
+                    <img alt="Frame from the Nytr demo video: the Today screen on iPhone" height="360" loading="lazy" src="/images/previews/nytr-demo-poster-640.webp" width="640">
+                    <figcaption>Poster frame from the Nytr demo video.</figcaption>
                   </figure>
                   <p class="project-tech">
-                    Python, FastAPI, JavaScript, Canvas · pytest, Playwright,
-                    mypy, Ruff
+                    Python, FastAPI, PostgreSQL (Supabase, row-level security) ·
+                    Swift, SwiftUI, HealthKit
                   </p>
                   <p class="bench-evidence">
-                    429 Python tests + 4 JavaScript tests + 21 browser workflows
-                    in CI · OR/AND/XOR 5/5; sine 0/5 with minimal initialization
+                    1,135 backend tests (1,124 passing in CI with Postgres) · 251
+                    iOS XCTest cases
                   </p>
                   <div class="project-links">
-                    <a class="pill-btn" href="/projects/clage/">Case study</a>
-                    <a class="pill-btn" href="https://github.com/sonawaneutkarsh/Clage" rel="noopener">Code</a>
-                    <a href="/projects/clage/#demo">Demo</a>
+                    <a class="pill-btn" href="/projects/nytr/">Case study</a>
+                    <a class="pill-btn" href="https://github.com/sonawaneutkarsh/Nytr" rel="noopener">Code</a>
+                    <a href="/projects/nytr/#demo">Demo</a>
                   </div>
                 </div>
               </li>
 
-              <li class="bench-item" data-categories="ai" data-links="adr-research:language models" data-pos="350 245" id="pyopt">
+              <li class="bench-item" data-categories="systems ai" data-pos="275 550" id="agendo">
                 <button aria-controls="bench-panel" aria-expanded="false" class="bench-object" type="button">
                   <span class="bench-sketch"
-                    ><svg aria-hidden="true" focusable="false" viewBox="0 0 160 110">
-                      <rect fill="#fcfaf0" height="70" rx="6" stroke="#282d27" stroke-width="1.5" width="96" x="14" y="20"/>
-                      <path d="M14 34 H110" stroke="#282d27" stroke-width="1.5"/>
-                      <circle cx="24" cy="27" fill="#6b745d" r="2"/><circle cx="32" cy="27" fill="#6b745d" r="2"/>
-                      <path d="M26 46 h22 M32 56 h34 M32 66 h26 M26 76 h18" stroke="#6b745d" stroke-linecap="round" stroke-width="3"/>
-                      <path d="M100 82 C 118 82, 128 68, 140 44" fill="none" stroke="#455c47" stroke-linecap="round" stroke-width="1.75"/>
-                      <path d="M131 46 L141 42 L144 52" fill="none" stroke="#455c47" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"/>
-                    </svg></span>
-                  <span class="bench-label">PyOpt</span>
-                  <span class="bench-note">LoRA code optimizer</span>
+                    ><img alt="" height="534" loading="lazy" src="/images/illustrations/agendo.webp" width="720"></span>
+                  <span class="bench-label">Agendo</span>
+                  <span class="bench-note">undo for agent writes</span>
                 </button>
                 <div class="bench-detail">
-                  <p class="bench-tags">AI &amp; machine learning</p>
-                  <h2 class="bench-title"><a href="https://github.com/sonawaneutkarsh/pyopt-slm-exp" rel="noopener">PyOpt</a></h2>
-                  <p class="compact-meta">Sep 2026 · Qwen3-4B, LoRA, Unsloth</p>
+                  <p class="bench-tags">Systems &amp; developer tools · AI &amp; machine learning</p>
+                  <h2 class="bench-title"><a href="/projects/agendo/">Agendo</a></h2>
                   <p>
-                    LoRA-tuned a 4B model to rewrite Python functions to run
-                    faster, scored by running the code. Published v1.1 run:
-                    correct 40/40 → 40/40, faster 29/40 → 36/40, median speedup
-                    3.57× → 5.65×; out-of-distribution probe base 9/10, LoRA
-                    8/10. <strong>Caveat:</strong> 13 of the 40 test prompts
-                    leaked from training, so this is not a clean held-out
-                    result. The split is fixed in v1.2; the model is not
-                    retrained yet.
+                    An undo button for AI agents that write to Postgres.
+                    Row-level snapshots make tracked writes reversible, with
+                    conflict detection instead of silent overwrites.
+                  </p>
+                  <p class="project-tech">
+                    Python, PostgreSQL, FastAPI · JSONB snapshots · PyPI
+                  </p>
+                  <p class="bench-evidence">
+                    16/16 tests passing · Python SDK and FastAPI
+                  </p>
+                  <p class="bench-caveat">
+                    It reverses tracked database writes, not external side
+                    effects.
                   </p>
                   <div class="project-links">
-                    <a class="pill-btn" href="https://github.com/sonawaneutkarsh/pyopt-slm-exp" rel="noopener">Code</a>
+                    <a class="pill-btn" href="/projects/agendo/">Case study</a>
+                    <a class="pill-btn" href="https://github.com/sonawaneutkarsh/agendo" rel="noopener">Code</a>
+                    <a href="https://pypi.org/project/agendo/">PyPI</a>
                   </div>
                 </div>
               </li>
@@ -207,40 +209,71 @@
                 </div>
               </li>
 
-              <li class="bench-item" data-categories="apps" data-links="talks:Swift · SwiftUI" data-pos="630 75" id="nytr">
+              <li class="bench-item" data-categories="ai" data-links="adr-research:language models" data-pos="350 245" id="pyopt">
                 <button aria-controls="bench-panel" aria-expanded="false" class="bench-object" type="button">
                   <span class="bench-sketch"
-                    ><img alt="" height="433" loading="lazy" src="/images/illustrations/nytr-v2.webp" width="645"></span>
-                  <span class="bench-label">Nytr</span>
-                  <span class="bench-note">nutrition &amp; training</span>
+                    ><svg aria-hidden="true" focusable="false" viewBox="0 0 160 110">
+                      <rect fill="#fcfaf0" height="70" rx="6" stroke="#282d27" stroke-width="1.5" width="96" x="14" y="20"/>
+                      <path d="M14 34 H110" stroke="#282d27" stroke-width="1.5"/>
+                      <circle cx="24" cy="27" fill="#6b745d" r="2"/><circle cx="32" cy="27" fill="#6b745d" r="2"/>
+                      <path d="M26 46 h22 M32 56 h34 M32 66 h26 M26 76 h18" stroke="#6b745d" stroke-linecap="round" stroke-width="3"/>
+                      <path d="M100 82 C 118 82, 128 68, 140 44" fill="none" stroke="#455c47" stroke-linecap="round" stroke-width="1.75"/>
+                      <path d="M131 46 L141 42 L144 52" fill="none" stroke="#455c47" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"/>
+                    </svg></span>
+                  <span class="bench-label">PyOpt</span>
+                  <span class="bench-note">LoRA code optimizer</span>
                 </button>
                 <div class="bench-detail">
-                  <p class="bench-tags">Applications</p>
-                  <h2 class="bench-title"><a href="/projects/nytr/">Nytr</a></h2>
+                  <p class="bench-tags">AI &amp; machine learning</p>
+                  <h2 class="bench-title"><a href="https://github.com/sonawaneutkarsh/pyopt-slm-exp" rel="noopener">PyOpt</a></h2>
+                  <p class="compact-meta">Sep 2026 · Qwen3-4B, LoRA, Unsloth</p>
                   <p>
-                    A nutrition and training app built around Penn State dining
-                    data. Deterministic recommendations, a Python backend, and a
-                    native iOS client.
-                  </p>
-                  <p class="project-status">
-                    <a href="/blog/why-i-stopped-working-on-nytr-problems-and-lessons/">lessons from building it</a>
-                  </p>
-                  <figure class="bench-figure">
-                    <img alt="Frame from the Nytr demo video: the Today screen on iPhone" height="360" loading="lazy" src="/images/previews/nytr-demo-poster-640.webp" width="640">
-                    <figcaption>Poster frame from the Nytr demo video.</figcaption>
-                  </figure>
-                  <p class="project-tech">
-                    Python, FastAPI, PostgreSQL (Supabase, row-level security) ·
-                    Swift, SwiftUI, HealthKit
-                  </p>
-                  <p class="bench-evidence">
-                    1,135 backend tests (1,124 passing in CI with Postgres) · 251
-                    iOS XCTest cases
+                    LoRA-tuned a 4B model to rewrite Python functions to run
+                    faster, scored by running the code. Published v1.1 run:
+                    correct 40/40 → 40/40, faster 29/40 → 36/40, median speedup
+                    3.57× → 5.65×; out-of-distribution probe base 9/10, LoRA
+                    8/10. <strong>Caveat:</strong> 13 of the 40 test prompts
+                    leaked from training, so this is not a clean held-out
+                    result. The split is fixed in v1.2; the model is not
+                    retrained yet.
                   </p>
                   <div class="project-links">
-                    <a class="pill-btn" href="/projects/nytr/">Case study</a>
-                    <a class="pill-btn" href="https://github.com/sonawaneutkarsh/Nytr" rel="noopener">Code</a>
-                    <a href="/projects/nytr/#demo">Demo</a>
+                    <a class="pill-btn" href="https://github.com/sonawaneutkarsh/pyopt-slm-exp" rel="noopener">Code</a>
+                  </div>
+                </div>
+              </li>
+
+              <li class="bench-item" data-categories="ai" data-links="pyopt:machine learning" data-pos="60 75" id="clage">
+                <button aria-controls="bench-panel" aria-expanded="false" class="bench-object" type="button">
+                  <span class="bench-sketch"
+                    ><img alt="" height="308" loading="lazy" src="/images/illustrations/clage.webp" width="386"></span>
+                  <span class="bench-label">Clage</span>
+                  <span class="bench-note">neuroevolution engine</span>
+                </button>
+                <div class="bench-detail">
+                  <p class="bench-tags">AI &amp; machine learning</p>
+                  <h2 class="bench-title"><a href="/projects/clage/">Clage</a></h2>
+                  <p>
+                    A from-scratch neuroevolution engine and local browser
+                    workbench for inspecting agents, experiments, and
+                    deterministic replay.
+                  </p>
+                  <figure class="bench-figure">
+                    <img alt="Frame from the Clage Studio demo: the live ecosystem view and population chart" height="319" loading="lazy" src="/images/previews/clage-studio-demo-poster-640.webp" width="640">
+                    <figcaption>Poster frame from the Clage Studio demo video.</figcaption>
+                  </figure>
+                  <p class="project-tech">
+                    Python, FastAPI, JavaScript, Canvas · pytest, Playwright,
+                    mypy, Ruff
+                  </p>
+                  <p class="bench-evidence">
+                    429 Python tests + 4 JavaScript tests + 21 browser workflows
+                    in CI · OR/AND/XOR 5/5; sine 0/5 with minimal initialization
+                  </p>
+                  <div class="project-links">
+                    <a class="pill-btn" href="/projects/clage/">Case study</a>
+                    <a class="pill-btn" href="https://github.com/sonawaneutkarsh/Clage" rel="noopener">Code</a>
+                    <a href="/projects/clage/#demo">Demo</a>
                   </div>
                 </div>
               </li>
@@ -340,39 +373,6 @@
                   <div class="project-links">
                     <a class="pill-btn" href="/projects/devvy/">Case study</a>
                     <a class="pill-btn" href="https://github.com/sonawaneutkarsh/devvy" rel="noopener">Code</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="bench-item" data-categories="systems ai" data-pos="275 550" id="agendo">
-                <button aria-controls="bench-panel" aria-expanded="false" class="bench-object" type="button">
-                  <span class="bench-sketch"
-                    ><img alt="" height="534" loading="lazy" src="/images/illustrations/agendo.webp" width="720"></span>
-                  <span class="bench-label">Agendo</span>
-                  <span class="bench-note">undo for agent writes</span>
-                </button>
-                <div class="bench-detail">
-                  <p class="bench-tags">Systems &amp; developer tools · AI &amp; machine learning</p>
-                  <h2 class="bench-title"><a href="/projects/agendo/">Agendo</a></h2>
-                  <p>
-                    An undo button for AI agents that write to Postgres.
-                    Row-level snapshots make tracked writes reversible, with
-                    conflict detection instead of silent overwrites.
-                  </p>
-                  <p class="project-tech">
-                    Python, PostgreSQL, FastAPI · JSONB snapshots · PyPI
-                  </p>
-                  <p class="bench-evidence">
-                    16/16 tests passing · Python SDK and FastAPI
-                  </p>
-                  <p class="bench-caveat">
-                    It reverses tracked database writes, not external side
-                    effects.
-                  </p>
-                  <div class="project-links">
-                    <a class="pill-btn" href="/projects/agendo/">Case study</a>
-                    <a class="pill-btn" href="https://github.com/sonawaneutkarsh/agendo" rel="noopener">Code</a>
-                    <a href="https://pypi.org/project/agendo/">PyPI</a>
                   </div>
                 </div>
               </li>
