@@ -161,7 +161,7 @@ const suites = {
     await page.eval(() => document.activeElement.blur());
 
     // Project previews.
-    for (const [n, name] of [[1, "ScoutRAG"], [2, "Agendo"]]) {
+    for (const [n, name] of [[3, "ScoutRAG"], [2, "Agendo"]]) {
       await page.hover(`.project-row:nth-of-type(${n}) h3 a`);
       check(`${name} hover animates its drawing (no video)`, await until((nm) => {
         const m = document.querySelector(`[data-name="${nm}"]`);
@@ -179,7 +179,7 @@ const suites = {
     check("moving to Devvy deactivates Talks (one preview at a time)", await until(() => !document.querySelector('[data-name="Talks"]').classList.contains("is-active") && document.querySelector('[data-name="Devvy"]').classList.contains("is-active")));
     await page.wait(1200);
     await shot("home-preview-devvy");
-    for (const [n, name] of [[3, "Nytr"], [4, "Clage"]]) {
+    for (const [n, name] of [[1, "Nytr"], [4, "Clage"]]) {
       await page.hover(`.project-row:nth-of-type(${n}) h3 a`);
       check(`${name} hover animates its drawing (no video)`, await until((nm) => {
         const m = document.querySelector(`[data-name="${nm}"]`);
@@ -201,7 +201,7 @@ const suites = {
 
     // Reduced motion: no hover autoplay; icons snap to a still.
     await open("/", { reduced: true });
-    await page.hover(".project-row:nth-of-type(3) h3 a");
+    await page.hover(".project-row:nth-of-type(1) h3 a");
     await page.wait(500);
     check("reduced motion: hover does not start an animation", await page.eval(() => !document.querySelector('[data-name="Nytr"]').classList.contains("is-active")));
     await page.hover('[data-hero-icon="ai"] .hero-word');
@@ -239,7 +239,7 @@ const suites = {
       links: document.querySelectorAll(".bench-link").length,
       panelHidden: document.getElementById("bench-panel").hidden,
     }));
-    check("explore: workbench enhances with all 10 entries and connections", state.ready && state.items === 10 && state.links >= 4, JSON.stringify(state));
+    check("explore: workbench enhances with all 10 entries and connections", state.ready && state.items === 10 && state.links === 5, JSON.stringify(state));
     check("explore: all project objects are inside the initial view", await page.eval(() => {
       const frame = document.querySelector(".bench-viewport").getBoundingClientRect();
       return Array.from(document.querySelectorAll(".bench-object")).every((b) => {
@@ -263,8 +263,8 @@ const suites = {
     check("explore: focus moves to the panel", panel.focus === "bench-panel");
     await page.wait(700);
     await shot("explore-desktop-selected");
-    await page.click('#bench-panel [data-step="1"]');
-    check("explore: Next moves to the following project", await until(() => document.querySelector("#bench-panel .bench-title").textContent.trim() === "PyOpt"));
+    await page.click('#bench-panel [data-step="-1"]');
+    check("explore: Previous moves to the preceding project", await until(() => document.querySelector("#bench-panel .bench-title").textContent.trim() === "PyOpt"));
     check("explore: PyOpt caveat travels with it", await page.eval(() => document.getElementById("bench-panel").innerText.includes("not a clean held-out result")));
     await page.key("Escape");
     check("explore: Esc closes the panel and restores focus", await until(() => document.getElementById("bench-panel").hidden && document.activeElement === document.querySelector("#pyopt .bench-object")));
@@ -371,16 +371,16 @@ const suites = {
     const start = await st();
     check("history: initial load adds no extra entry", start.url === "/explore/" && !start.open, JSON.stringify(start));
 
-    await page.click("#clage .bench-object");
+    await page.click("#agendo .bench-object");
     await page.wait(200);
     const opened = await st();
-    check("history: opening a project pushes one entry", opened.len === start.len + 1 && opened.url === "/explore/#clage", JSON.stringify(opened));
+    check("history: opening a project pushes one entry", opened.len === start.len + 1 && opened.url === "/explore/#agendo", JSON.stringify(opened));
     await page.click('#bench-panel [data-step="1"]');
     await page.wait(200);
     await page.click('#bench-panel [data-step="1"]');
     await page.wait(200);
     const browsed = await st();
-    check("history: Previous/Next replace the entry instead of stacking", browsed.len === opened.len && browsed.title === "Nytr" && browsed.url === "/explore/#nytr", JSON.stringify(browsed));
+    check("history: Previous/Next replace the entry instead of stacking", browsed.len === opened.len && browsed.title === "PyOpt" && browsed.url === "/explore/#pyopt", JSON.stringify(browsed));
     let s1 = await back();
     check("history: Back from a browsed project returns to the overview", !s1.open && s1.url === "/explore/", JSON.stringify(s1));
     check("history: Back returns focus to the last project, not the body", await page.eval(() => document.activeElement && document.activeElement.classList.contains("bench-object")));
@@ -426,7 +426,7 @@ const suites = {
     check("history: switching to list view pushes an entry", listed.list && listed.url.includes("view=list"), JSON.stringify(listed));
     f = await back();
     check("history: Back returns to the workbench", !f.list && !f.url.includes("view="), JSON.stringify(f));
-    check("history: workbench redraws its connectors after list view", await page.eval(() => document.querySelectorAll(".bench-link").length === 4));
+    check("history: workbench redraws its connectors after list view", await page.eval(() => document.querySelectorAll(".bench-link").length === 5));
     f = await fwd();
     check("history: Forward returns to list view", f.list, JSON.stringify(f));
 
