@@ -90,6 +90,7 @@ const suites = {
     check("homepage: no console errors", page.errors.length === 0, page.errors.join("; "));
     const facts = await page.eval(() => {
       const text = document.body.innerText;
+      const allText = document.body.textContent.replace(/\s+/g, " ");
       return {
         availability: text.includes("Looking for Summer 2027 applied AI and software engineering internships."),
         pennState: text.includes("Computer science · Penn State · Class of 2028"),
@@ -97,7 +98,7 @@ const suites = {
         nytrLessons: Boolean(document.querySelector('#projects a[href="/blog/why-i-stopped-working-on-nytr-problems-and-lessons/"]')),
         threePosts: document.querySelectorAll("#blog .post-row").length === 3 && Boolean(document.querySelector('#blog a[href="/blog/"]')),
         noPreviewCaptions: !document.querySelector(".preview-caption") && !/Diagram, not|muted/.test(document.querySelector("#projects").innerText),
-        pyopt: text.includes("13 of the 40 test prompts leaked from training"),
+        pyopt: allText.includes("13 of the 40 test prompts leaked from training"),
         contacts: ["mailto:utkarshsonawane@psu.edu", "https://github.com/sonawaneutkarsh", "https://www.linkedin.com/in/sonawaneutkarsh/", "/resume.pdf"].every((h) =>
           document.querySelector(`a[href="${h}"]`),
         ),
