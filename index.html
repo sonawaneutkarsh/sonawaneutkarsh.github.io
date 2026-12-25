@@ -242,6 +242,25 @@
               >
               <a href="https://pypi.org/project/agendo/">PyPI</a>
             </div>
+            <div class="rollback" role="group" aria-labelledby="rollback-title">
+              <h4 id="rollback-title">Try the rollback</h4>
+              <p>Interactive simulation — not a live database.</p>
+              <table aria-label="Sample orders">
+                <thead>
+                  <tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Status</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">#1042</th><td>Maya</td><td data-after="shipped">paid</td></tr>
+                  <tr><th scope="row">#1043</th><td>Leo</td><td data-after="paid">pending</td></tr>
+                </tbody>
+              </table>
+              <div class="rollback-actions" hidden>
+                <button type="button" data-run>Run agent write</button>
+                <button type="button" data-undo disabled>Undo agent write</button>
+                <button type="button" data-reset disabled>Reset</button>
+              </div>
+              <p aria-live="polite">Undo restores both orders to the values shown above. External side effects remain.</p>
+            </div>
             <details>
               <summary>Technical details</summary>
               <p class="project-desc">

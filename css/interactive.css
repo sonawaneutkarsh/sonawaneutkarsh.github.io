@@ -314,3 +314,48 @@
     transform: none;
   }
 }
+
+/* Agendo sample orders */
+.rollback {
+  margin: 12px 0;
+  padding-inline-start: 14px;
+  border-inline-start: 2px solid var(--rule);
+  font-size: 14px;
+}
+.rollback h4 {
+  margin: 0;
+  font: bold 18px/1.4 var(--serif);
+}
+.rollback p {
+  margin: 4px 0;
+  color: var(--muted);
+}
+.rollback table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.rollback th,
+.rollback td {
+  padding: 3px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.rollback tbody th,
+.rollback [data-after] {
+  font: 13px var(--mono);
+  color: var(--sage);
+}
+.rollback-actions:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.rollback button:disabled {
+  cursor: default;
+  border-color: var(--rule);
+  color: var(--muted);
+}
+.rollback button:enabled:hover {
+  background: var(--sage-soft);
+}
