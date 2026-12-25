@@ -582,4 +582,80 @@ export function agendoDiagram() {
   return { svg: holder, render, cycle: 6200, still: 0.9 };
 }
 
-export const diagrams = { talks: talksDiagram, devvy: devvyDiagram, clage: clageNetwork, nytr: nytrDiagram, scoutrag: scoutragDiagram, agendo: agendoDiagram };
+/* ----------------------------------------------------------------------- */
+/* PyOpt: slow function -> LoRA rewrite -> run and score the speedup        */
+/* ----------------------------------------------------------------------- */
+export function pyoptDiagram() {
+  const { holder, $, $$ } = build(
+    `
+    <g transform="translate(8 30)">
+      <rect width="70" height="64" rx="6" fill="${PAPER}" stroke="${INK}" stroke-width="1.5"/>
+      <g fill="${LINE}">
+        <rect x="10" y="12" width="42" height="3" rx="1.5"/>
+        <rect x="16" y="21" width="44" height="3" rx="1.5"/>
+        <rect x="16" y="30" width="34" height="3" rx="1.5"/>
+        <rect x="16" y="39" width="46" height="3" rx="1.5"/>
+        <rect x="10" y="48" width="30" height="3" rx="1.5"/>
+      </g>
+    </g>
+    <text x="43" y="112" text-anchor="middle" font-size="9.5" fill="${MUTED}" ${FONT}>slow function</text>
+
+    <path id="p-a" d="M78 62 H102" fill="none" stroke="${RULE}" stroke-width="1.25" stroke-dasharray="3 4"/>
+    <g transform="translate(102 34)">
+      <rect width="62" height="56" rx="8" fill="${WASH}" stroke="${SAGE}" stroke-width="1.5"/>
+      <circle cx="20" cy="24" r="5" fill="none" stroke="${SAGE}" stroke-width="1.5"/>
+      <circle cx="42" cy="24" r="5" fill="none" stroke="${SAGE}" stroke-width="1.5"/>
+      <circle cx="31" cy="40" r="5" fill="${SAGE}"/>
+      <path d="M24 27 L28 36 M38 27 L34 36 M25 24 H37" stroke="${SAGE}" stroke-width="1.25" fill="none"/>
+      <text x="31" y="14" text-anchor="middle" font-size="8.5" fill="${INK}" ${FONT}>LoRA 4B</text>
+    </g>
+    <text x="133" y="108" text-anchor="middle" font-size="9.5" fill="${MUTED}" ${FONT}>rewrite</text>
+
+    <path id="p-b" d="M164 62 H190" fill="none" stroke="${RULE}" stroke-width="1.25" stroke-dasharray="3 4"/>
+    <g transform="translate(190 30)">
+      <rect width="80" height="64" rx="6" fill="${PAPER}" stroke="${INK}" stroke-width="1.5"/>
+      <g class="p-lines" fill="${SAGE}">
+        <rect x="10" y="12" width="46" height="3" rx="1.5"/>
+        <rect x="16" y="23" width="38" height="3" rx="1.5"/>
+        <rect x="10" y="34" width="28" height="3" rx="1.5"/>
+      </g>
+      <path class="p-check" d="M56 48 l6 6 l12 -13" fill="none" stroke="${SAGE}" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
+    </g>
+    <text x="230" y="112" text-anchor="middle" font-size="9.5" fill="${MUTED}" ${FONT}>run + score</text>
+
+    <g transform="translate(43 128)">
+      <text x="0" y="0" font-size="8.5" fill="${MUTED}" ${FONT}>before</text>
+      <rect x="38" y="-7" width="150" height="6" rx="3" fill="${RULE}"/>
+      <text x="0" y="18" font-size="8.5" fill="${SAGE}" ${FONT}>after</text>
+      <rect class="p-after-bar" x="38" y="11" width="0" height="6" rx="3" fill="${SAGE}"/>
+      <text class="p-speed" x="196" y="18" font-size="9.5" fill="${SAGE}" ${FONT} opacity="0">faster</text>
+    </g>
+
+    <rect class="p-packet" x="-6" y="-4" width="12" height="8" rx="2" fill="${SAGE}" opacity="0"/>
+    `,
+    "PyOpt flow",
+  );
+  const packet = $(".p-packet");
+  const paths = [$("#p-a"), $("#p-b")];
+  function render(t) {
+    $$(".p-lines rect").forEach((line, i) => show(line, phase(t, 0.58 + i * 0.05, 0.64 + i * 0.05)));
+    show($(".p-check"), phase(t, 0.76, 0.82));
+    $(".p-after-bar").setAttribute("width", (52 * ease(phase(t, 0.8, 0.92))).toFixed(2));
+    show($(".p-speed"), phase(t, 0.88, 0.94));
+    const legs = [[0.04, 0.2, 0], [0.42, 0.56, 1]];
+    let moving = false;
+    for (const [a, b, i] of legs) {
+      const k = ease(phase(t, a, b));
+      if (k > 0 && k < 1) {
+        const pt = pointAt(paths[i], k);
+        packet.setAttribute("x", (pt.x - 6).toFixed(2));
+        packet.setAttribute("y", (pt.y - 4).toFixed(2));
+        moving = true;
+      }
+    }
+    show(packet, moving ? 1 : 0);
+  }
+  return { svg: holder, render, cycle: 6200, still: 0.95 };
+}
+
+export const diagrams = { talks: talksDiagram, devvy: devvyDiagram, clage: clageNetwork, nytr: nytrDiagram, scoutrag: scoutragDiagram, agendo: agendoDiagram, pyopt: pyoptDiagram };

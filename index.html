@@ -367,27 +367,30 @@
             </details>
           </div>
         </article>
-        <ul class="compact-list">
-          <li class="compact-item">
-            <div class="compact-head">
+        <article class="project-row">
+          <div class="project-media" data-preview="diagram" data-diagram="pyopt" data-name="PyOpt">
+            <img
+              alt=""
+              class="illustration"
+              height="698"
+              loading="lazy"
+              src="/images/illustrations/pyopt.webp"
+              width="720">
+          </div>
+          <div>
+            <h3>
               <a
-                class="compact-title"
                 href="https://github.com/sonawaneutkarsh/pyopt-slm-exp"
                 rel="noopener"
                 >PyOpt</a
               >
-              <span class="compact-meta"
-                >Sep 2026 · Qwen3-4B, LoRA, Unsloth</span
-              >
-            </div>
+            </h3>
             <p>
               LoRA-tuned a 4B model to rewrite Python functions to run faster,
-              scored by running the code. Published v1.1 run: correct 40/40 →
-              40/40, faster 29/40 → 36/40, median speedup 3.57× → 5.65×;
-              out-of-distribution probe base 9/10, LoRA 8/10.
-              <strong>Caveat:</strong> 13 of the 40 test prompts leaked from
-              training, so this is not a clean held-out result. The split is
-              fixed in v1.2; the model is not retrained yet.
+              scored by running the code.
+            </p>
+            <p class="project-tech">
+              Qwen3-4B, LoRA, Unsloth · Sep 2026
             </p>
             <div class="project-links">
               <a
@@ -397,8 +400,19 @@
                 >Code</a
               >
             </div>
-          </li>
-        </ul>
+            <details>
+              <summary>Technical details</summary>
+              <p class="project-desc">
+                Published v1.1 run: correct 40/40 → 40/40, faster 29/40 →
+                36/40, median speedup 3.57× → 5.65×; out-of-distribution
+                probe base 9/10, LoRA 8/10.
+                <strong>Caveat:</strong> 13 of the 40 test prompts leaked from
+                training, so this is not a clean held-out result. The split is
+                fixed in v1.2; the model is not retrained yet.
+              </p>
+            </details>
+          </div>
+        </article>
         <article class="project-row">
           <div class="project-media" data-preview="diagram" data-diagram="clage" data-name="Clage">
             <img
