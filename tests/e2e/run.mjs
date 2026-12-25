@@ -84,6 +84,43 @@ const suites = {
     }));
   },
 
+  async rollback() {
+    for (const width of [1440, 320]) {
+      await open("/", { width, touch: width === 320, reduced: width === 320 });
+      const verify = async (step, values, enabled, message) => {
+        const state = await page.eval(() => {
+          const demo = document.querySelector(".rollback");
+          return {
+            values: Array.from(demo.querySelectorAll("tbody td:last-child"), (cell) => cell.textContent),
+            enabled: Array.from(demo.querySelectorAll("button:enabled"), (b) => b.textContent),
+            status: demo.querySelector('[aria-live="polite"]').textContent,
+            motion: demo.getAnimations({ subtree: true }).length,
+          };
+        });
+        const label = "rollback @" + width + " " + step;
+        check(label + " orders", state.values.join() === values);
+        check(label + " controls", state.enabled.join() === enabled);
+        check(label + " announcement", message.test(state.status));
+        check(label + " fits viewport", await overflow() <= 0);
+        if (width === 320) check(label + " reduced motion", !state.motion);
+      };
+      const ready = () => verify("ready", "paid,pending", "Run agent write", /original state/);
+      await ready();
+      await page.eval(() => document.querySelector(".rollback [data-run]").focus());
+      await page.key("Enter");
+      await verify("write", "shipped,paid", "Undo agent write,Reset", /Before and after snapshots captured/);
+      await page.key("Space");
+      await verify("undo", "paid,pending", "Reset", /tracked database writes.*External side effects remain/);
+      await page.key("Enter");
+      await ready();
+      await page.key("Enter");
+      await page.key("Tab");
+      await page.key("Enter");
+      await ready();
+      check("rollback: no console errors", !page.errors.length, page.errors.join("; "));
+    }
+  },
+
   async home() {
     await open("/");
     await shot("home-desktop-1440");
