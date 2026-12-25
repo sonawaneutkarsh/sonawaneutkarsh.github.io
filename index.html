@@ -129,26 +129,20 @@
             and <a href="/blog/">write</a> about what I learn.
           </p>
           <p>
-            I study computer science at Penn State. I’m fascinated
-            by how large language models (LLMs) work under the hood — from
-            transformers and inference to agentic AI systems — and I like
-            turning that curiosity into software people can actually use.
+            I’m a Penn State computer science student building reliable AI
+            systems: agent infrastructure, grounded retrieval, and tools that
+            make LLM behavior easier to verify.
           </p>
           <p>
-            Right now, I’m doing undergraduate research with
+            Currently, I’m an undergraduate researcher with
             <a href="https://sites.google.com/view/sultanalnahian/home"
               >Dr. Md Sultan Al Nahian</a
-            > on using LLMs to extract adverse drug reactions from Reddit.
-            We’re exploring retrieval-augmented generation (RAG), agentic
-            verification, and evidence-backed extraction to make these systems
-            more reliable.
-          </p>
-          <p>
-            In my free time, I love doomscrolling X, working out while vibing to
-            Chris Luno, and
+            >, studying how LLMs can extract adverse drug reactions from
+            Reddit with evidence-backed methods. Outside work, I train, play
+            guitar,
             <a href="https://www.goodreads.com/user/show/85039206-tekcrec"
-              >reading books</a
-            >.
+              >read</a
+            >, and listen to Chris Luno.
           </p>
           <p class="availability">
             Looking for Summer 2027 applied AI and software engineering internships.
@@ -218,62 +212,6 @@
           Things I’ve built, and what I learned from them.
           <a class="explore-link" href="/explore/">Explore my work <span aria-hidden="true">↗</span></a>
         </p>
-        <article class="project-row">
-          <div class="project-media" data-preview="diagram" data-diagram="nytr" data-name="Nytr">
-            <img
-              alt=""
-              class="illustration"
-              height="433"
-              loading="lazy"
-              src="/images/illustrations/nytr-v2.webp"
-              width="645">
-          </div>
-          <div>
-            <h3><a href="/projects/nytr/">Nytr</a></h3>
-            <p>
-              A nutrition and training app built around Penn State dining data.
-              Deterministic recommendations, a Python backend, and a native iOS
-              client.
-            </p>
-            <p class="project-status">
-              <a
-                href="/blog/why-i-stopped-working-on-nytr-problems-and-lessons/"
-                >lessons from building it</a
-              >
-            </p>
-            <p class="project-tech">
-              Python, FastAPI, PostgreSQL (Supabase, row-level security) ·
-              Swift, SwiftUI, HealthKit
-            </p>
-            <div class="project-links">
-              <a class="pill-btn" href="/projects/nytr/">Case study</a>
-              <a
-                class="pill-btn"
-                href="https://github.com/sonawaneutkarsh/Nytr"
-                rel="noopener"
-                >Code</a
-              >
-              <a href="/projects/nytr/#demo">Demo</a>
-            </div>
-            <details>
-              <summary>Technical details</summary>
-              <p class="project-desc">
-                A nutrition and training app built around the food my campus
-                dining hall serves each day. A Python backend computes meal and
-                training guidance with exact arithmetic and versioned,
-                append-only records. A SwiftUI app reads HealthKit and shows the
-                result.
-              </p>
-              <p class="project-metric">
-                <strong
-                  >1,135 backend tests (1,124 passing in CI with
-                  Postgres)</strong
-                >
-                · 251 iOS XCTest cases
-              </p>
-            </details>
-          </div>
-        </article>
         <article class="project-row">
           <div class="project-media" data-preview="diagram" data-diagram="agendo" data-name="Agendo">
             <img
@@ -409,6 +347,62 @@
                 <strong>Caveat:</strong> 13 of the 40 test prompts leaked from
                 training, so this is not a clean held-out result. The split is
                 fixed in v1.2; the model is not retrained yet.
+              </p>
+            </details>
+          </div>
+        </article>
+        <article class="project-row">
+          <div class="project-media" data-preview="diagram" data-diagram="nytr" data-name="Nytr">
+            <img
+              alt=""
+              class="illustration"
+              height="433"
+              loading="lazy"
+              src="/images/illustrations/nytr-v2.webp"
+              width="645">
+          </div>
+          <div>
+            <h3><a href="/projects/nytr/">Nytr</a></h3>
+            <p>
+              A nutrition and training app built around Penn State dining data.
+              Deterministic recommendations, a Python backend, and a native iOS
+              client.
+            </p>
+            <p class="project-status">
+              <a
+                href="/blog/why-i-stopped-working-on-nytr-problems-and-lessons/"
+                >lessons from building it</a
+              >
+            </p>
+            <p class="project-tech">
+              Python, FastAPI, PostgreSQL (Supabase, row-level security) ·
+              Swift, SwiftUI, HealthKit
+            </p>
+            <div class="project-links">
+              <a class="pill-btn" href="/projects/nytr/">Case study</a>
+              <a
+                class="pill-btn"
+                href="https://github.com/sonawaneutkarsh/Nytr"
+                rel="noopener"
+                >Code</a
+              >
+              <a href="/projects/nytr/#demo">Demo</a>
+            </div>
+            <details>
+              <summary>Technical details</summary>
+              <p class="project-desc">
+                A nutrition and training app built around the food my campus
+                dining hall serves each day. A Python backend computes meal and
+                training guidance with exact arithmetic and versioned,
+                append-only records. A SwiftUI app reads HealthKit and shows the
+                result.
+              </p>
+              <p class="project-metric">
+                <strong
+                  >1,135 backend tests (1,124 passing in CI with
+                  Postgres)</strong
+                >
+                · 251 iOS XCTest cases
               </p>
             </details>
           </div>

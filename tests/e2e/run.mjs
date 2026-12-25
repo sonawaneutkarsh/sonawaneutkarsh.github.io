@@ -161,7 +161,7 @@ const suites = {
     await page.eval(() => document.activeElement.blur());
 
     // Project previews.
-    for (const [n, name] of [[3, "ScoutRAG"], [2, "Agendo"], [4, "PyOpt"]]) {
+    for (const [n, name] of [[2, "ScoutRAG"], [1, "Agendo"], [3, "PyOpt"]]) {
       await page.hover(`.project-row:nth-of-type(${n}) h3 a`);
       check(`${name} hover animates its drawing (no video)`, await until((nm) => {
         const m = document.querySelector(`[data-name="${nm}"]`);
@@ -179,7 +179,7 @@ const suites = {
     check("moving to Devvy deactivates Talks (one preview at a time)", await until(() => !document.querySelector('[data-name="Talks"]').classList.contains("is-active") && document.querySelector('[data-name="Devvy"]').classList.contains("is-active")));
     await page.wait(1200);
     await shot("home-preview-devvy");
-    for (const [n, name] of [[1, "Nytr"], [5, "Clage"]]) {
+    for (const [n, name] of [[4, "Nytr"], [5, "Clage"]]) {
       await page.hover(`.project-row:nth-of-type(${n}) h3 a`);
       check(`${name} hover animates its drawing (no video)`, await until((nm) => {
         const m = document.querySelector(`[data-name="${nm}"]`);
@@ -201,7 +201,7 @@ const suites = {
 
     // Reduced motion: no hover autoplay; icons snap to a still.
     await open("/", { reduced: true });
-    await page.hover(".project-row:nth-of-type(1) h3 a");
+    await page.hover(".project-row:nth-of-type(4) h3 a");
     await page.wait(500);
     check("reduced motion: hover does not start an animation", await page.eval(() => !document.querySelector('[data-name="Nytr"]').classList.contains("is-active")));
     await page.hover('[data-hero-icon="ai"] .hero-word');
